@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow</title>
+  <style>
+    /* ---------- BASIC SETUP ---------- */
+    :root {
+      --bg: black;
+      --card: rgba(255, 255, 255, 0.06);   /* white at 6% = dark grey */
+      --line: rgba(255, 255, 255, 0.15);   /* white at 15% = soft grey lines */
+      --text: gainsboro;
+      --muted: darkgray;
+      --teal: turquoise;
+      --amber: orange;
+      --red: salmon;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.4;
+    }
+
+    main, #header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    main { padding-bottom: 40px; display: flex; flex-direction: column; gap: 20px; }
+
+    /* ---------- HEADER ---------- */
+    #header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 24px;
+      padding-bottom: 20px;
+    }
+    #header h1 { margin: 0; font-size: 26px; }
+    #header h1 span { color: var(--teal); }
+    .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    #week-label { color: var(--muted); font-size: 14px; }
+
+    /* ---------- CARDS ---------- */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .big { margin: 0; font-size: 34px; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+    .amber { color: var(--amber); }
+    .red { color: var(--red); }
+
+    #stats, #middle {
+      display: grid;
+      gap: 20px;
+    }
+    #stats { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    #middle { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+
+    /* ---------- PROGRESS RING ---------- */
+    .ring-card { display: flex; align-items: center; gap: 18px; }
+    .ring-card h2 { margin-bottom: 4px; }
+    .ring-card p { margin: 0; color: lightgray; font-size: 15px; }
+    #progress-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: conic-gradient(var(--teal) 0%, var(--line) 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    #progress-pct {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    /* ---------- TASK LIST ---------- */
+    #task-list { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; }
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+    .task input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--teal); cursor: pointer; flex: none; }
+    .t-title { flex: 1; font-size: 15px; word-break: break-word; }
+    .task.done .t-title { text-decoration: line-through; color: var(--muted); }
+    .t-due { font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .t-due.overdue { color: var(--red); }
+    .tag { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+    .tag.High { background: maroon; color: salmon; }
+    .tag.Medium { background: saddlebrown; color: gold; }
+    .tag.Low { background: darkgreen; color: lightgreen; }
+    .del {
+      background: none;
+      border: 0;
+      color: var(--muted);
+      font-size: 16px;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .del:hover { color: var(--red); background: var(--line); }
+    .empty { color: var(--muted); font-size: 14px; padding: 12px 0; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. HEADER -->
+  <header id="header">
+    <h1>Study<span>Flow</span></h1>
+    <div class="header-right">
+      <span id="week-label">Wed, 11 Nov</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 2. STAT CARDS (sample numbers - your JS will replace them later) -->
+    <section id="stats">
+      <div class="card ring-card">
+        <div id="progress-ring" style="background: conic-gradient(var(--teal) 0 68%, var(--line) 0);"><span id="progress-pct">68%</span></div>
+        <div>
+          <h2>Task progress</h2>
+          <p id="progress-text">17 of 25 tasks done</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Streak</h2>
+        <p class="big amber" id="streak-value">7 days</p>
+        <p class="muted" id="streak-note">Keep it going today</p>
+      </div>
+      <div class="card">
+        <h2>Due soon</h2>
+        <p class="big red" id="due-value">3 tasks</p>
+        <p class="muted">Due within 3 days or overdue</p>
+      </div>
+    </section>
+
+    <!-- 3. TASKS -->
+    <section id="middle">
+      <div class="card">
+        <h2>My tasks</h2>
+        <ul id="task-list">
+          <!-- SAMPLE TASKS: delete these when your JS fills the list -->
+          <li class="task">
+            <input type="checkbox" aria-label="Mark done">
+            <span class="t-title">Submit DBMS record</span>
+            <span class="t-due overdue">13 Nov</span>
+            <span class="tag High">High</span>
+            <button class="del" aria-label="Delete task">&#10005;</button>
+          </li>
+          <li class="task">
+            <input type="checkbox" aria-label="Mark done">
+            <span class="t-title">Maths assignment 4</span>
+            <span class="t-due">14 Nov</span>
+            <span class="tag Medium">Medium</span>
+            <button class="del" aria-label="Delete task">&#10005;</button>
+          </li>
+          <li class="task done">
+            <input type="checkbox" checked aria-label="Mark done">
+            <span class="t-title">Read chapter 3 notes</span>
+            <span class="t-due">11 Nov</span>
+            <span class="tag Low">Low</span>
+            <button class="del" aria-label="Delete task">&#10005;</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
